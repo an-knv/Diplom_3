@@ -6,9 +6,11 @@ import org.openqa.selenium.WebDriver;
 
 public class ProfilePage {
     private final WebDriver webDriver;
-    public ProfilePage (WebDriver webDriver) {
+
+    public ProfilePage(WebDriver webDriver) {
         this.webDriver = webDriver;
     }
+
     public static String PROFILE_URL = "https://stellarburgers.education-services.ru/account/profile";
     //локаторы
     private final By profileLink = By.xpath("//a[contains(@class, 'Account_link_active__2opc9') and text()='Профиль']");
@@ -26,6 +28,7 @@ public class ProfilePage {
             return false;
         }
     }
+
     @Step("Ищем кнопку Выход'")
     public Boolean isButtonExitExsist() {
         try {
@@ -35,6 +38,7 @@ public class ProfilePage {
             return false;
         }
     }
+
     @Step("Ищем информацию о разделе'")
     public Boolean isInfoExsist() {
         try {
@@ -44,14 +48,17 @@ public class ProfilePage {
             return false;
         }
     }
+
     @Step("Нажать на Конструктор")
     public void clickConstr() {
         webDriver.findElement(konstr).click();
     }
+
     @Step("Нажать на Логотип")
     public void clickLogo() {
         webDriver.findElement(logo).click();
     }
+
     @Step("Нажать на Выход")
     public void clickExit() {
         webDriver.findElement(buttonExit).click();

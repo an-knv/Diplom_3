@@ -6,9 +6,11 @@ import org.openqa.selenium.WebDriver;
 
 public class ForgotPasswordPage {
     private final WebDriver webDriver;
-    public ForgotPasswordPage (WebDriver webDriver) {
+
+    public ForgotPasswordPage(WebDriver webDriver) {
         this.webDriver = webDriver;
     }
+
     //локаторы
     private final By loginLink = By.xpath("//a[text()='Войти']");
 

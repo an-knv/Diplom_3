@@ -2,7 +2,12 @@ import extension.BrowserExtension;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import pom.MainPage;
+
+import java.time.Duration;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
@@ -20,15 +25,16 @@ public class ConstructorTests {
         objHomePage.open();
         objHomePage.clickSauceLink();
         objHomePage.findElementBelowBuns();
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        WebDriverWait wait = new WebDriverWait(browserExtension.getWebDriver(), Duration.ofSeconds(1));
 
-        assertEquals("Соусы",objHomePage.findElementBelowBuns());
-        assertEquals("Соусы",objHomePage.findSelectedElement());
+        wait.until((ExpectedCondition<Boolean>) driver ->
+                "Соусы".equals(objHomePage.findSelectedElement())
+        );
+
+        assertEquals("Соусы", objHomePage.findElementBelowBuns());
+        assertEquals("Соусы", objHomePage.findSelectedElement());
     }
+
     @Test
     @DisplayName("успешный переход на Булки")
     public void successLinksToBun() {
@@ -36,19 +42,19 @@ public class ConstructorTests {
 
         objHomePage.open();
         objHomePage.findElementBelowBuns();
-        assertEquals("Булки",objHomePage.findElementBelowBuns());
+        assertEquals("Булки", objHomePage.findElementBelowBuns());
         objHomePage.clickSauceLink();
         objHomePage.clickBunLink();
         objHomePage.findSelectedElement();
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-        assertEquals("Булки",objHomePage.findElementBelowBuns());
-        assertEquals("Булки",objHomePage.findSelectedElement());
+        WebDriverWait wait = new WebDriverWait(browserExtension.getWebDriver(), Duration.ofSeconds(1));
+        wait.until((ExpectedCondition<Boolean>) driver ->
+                "Булки".equals(objHomePage.findSelectedElement())
+        );
+        assertEquals("Булки", objHomePage.findElementBelowBuns());
+        assertEquals("Булки", objHomePage.findSelectedElement());
 
     }
+
     @Test
     @DisplayName("успешный переход на Начинки")
     public void successLinksToFillings() {
@@ -57,13 +63,12 @@ public class ConstructorTests {
         objHomePage.open();
         objHomePage.findElementBelowBuns();
         objHomePage.clickFillingsLink();
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-        assertEquals("Начинки",objHomePage.findElementBelowBuns());
-        assertEquals("Начинки",objHomePage.findSelectedElement());
+        WebDriverWait wait = new WebDriverWait(browserExtension.getWebDriver(), Duration.ofMillis(1));
+        wait.until((ExpectedCondition<Boolean>) driver ->
+                "Начинки".equals(objHomePage.findElementBelowBuns())
+        );
+        assertEquals("Начинки", objHomePage.findElementBelowBuns());
+        assertEquals("Начинки", objHomePage.findSelectedElement());
         System.out.println(objHomePage.findSelectedElement());
     }
 }

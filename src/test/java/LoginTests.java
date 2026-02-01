@@ -1,7 +1,7 @@
 import extension.BrowserExtension;
 import generator.UserExample;
-import model.UserRegister;
 import io.restassured.response.Response;
+import model.UserRegister;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -24,20 +24,21 @@ public class LoginTests {
     public BrowserExtension browserExtension = new BrowserExtension();
 
 
-    private Steps.UserSteps steps;
+    private steps.UserSteps steps;
     private UserRegister userRegister;
     private String accessToken;
     private Response response;
 
     @BeforeEach
     public void setUp() {
-        steps = new Steps.UserSteps();
+        steps = new steps.UserSteps();
         UserExample userExample = UserExample.randomUser();
         userRegister = new UserRegister(userExample.getEmail(), userExample.getPassword(), userExample.getName());
         response = steps.registerUser(userRegister);
         steps.printResponseBody(response);
         accessToken = steps.extractAccessTokenFromResponse(response);
     }
+
     @Test
     @DisplayName("вход по кнопке «Войти в аккаунт» на главной")
     public void enterAccountMainTest() {
@@ -45,8 +46,8 @@ public class LoginTests {
         LoginPage objLoginPage = new LoginPage(browserExtension.getWebDriver());
         objHomePage.open()
                 .clickAccountButtonHeader();
-         UserExample uiUser = new UserExample(
-                 userRegister.getEmail(),
+        UserExample uiUser = new UserExample(
+                userRegister.getEmail(),
                 userRegister.getPassword(),
                 null);
         objLoginPage.enterAuthFields(uiUser)
@@ -57,6 +58,7 @@ public class LoginTests {
         assertEquals(objHomePage.getUrl(), MainPage.url);
 
     }
+
     @Test
     @DisplayName("вход через кнопку «Личный кабинет")
     public void enterButtonPersonalAccountTest() {
@@ -98,6 +100,7 @@ public class LoginTests {
         assertTrue(objHomePage.isBottonOrderCreateExist());
 
     }
+
     @Test
     @DisplayName("вход через кнопку в форме восстановления пароля")
     public void enterRasswordResetFormTest() {

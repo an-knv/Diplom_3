@@ -22,9 +22,10 @@ public class UserExample {
 
         return new UserExample(email, password, name);
     }
+
     public static UserExample userWrongPassword() {
         String email = faker.internet().emailAddress();
-        String password = faker.internet().password(1,5);
+        String password = faker.internet().password(1, 5);
         String name = faker.name().firstName();
 
         return new UserExample(email, password, name);

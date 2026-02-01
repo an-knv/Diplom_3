@@ -3,11 +3,11 @@ import generator.UserExample;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import pom.LoginPage;
 import pom.MainPage;
 import pom.RegisterPage;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.time.Duration;
 
@@ -21,25 +21,26 @@ public class SucessRegisterTests {
     public BrowserExtension browserExtension = new BrowserExtension();
 
 
-@Test
-@DisplayName("успешная регистрация пользователя из хедера")
-public void successRegisterHeaderTest() {
-    UserExample newUser = UserExample.randomUser();
-    MainPage objHomePage = new MainPage(browserExtension.getWebDriver());
-    LoginPage objLoginPage = new LoginPage(browserExtension.getWebDriver());
-    RegisterPage objRegisterPage = new RegisterPage(browserExtension.getWebDriver());
-    objHomePage.open()
+    @Test
+    @DisplayName("успешная регистрация пользователя из хедера")
+    public void successRegisterHeaderTest() {
+        UserExample newUser = UserExample.randomUser();
+        MainPage objHomePage = new MainPage(browserExtension.getWebDriver());
+        LoginPage objLoginPage = new LoginPage(browserExtension.getWebDriver());
+        RegisterPage objRegisterPage = new RegisterPage(browserExtension.getWebDriver());
+        objHomePage.open()
                 .clickAccountButtonHeader();
-    objLoginPage.clickRegisterLink();
-    objRegisterPage.enterRegisterFields(newUser)
-            .clickRegisterButton();
-    WebDriverWait wait = new WebDriverWait(browserExtension.getWebDriver(), Duration.ofSeconds(1));
-    wait.until(ExpectedConditions.urlToBe(LoginPage.LOGIN_URL));
-    objLoginPage.enterAuthFields(newUser)
-            .clickEnterButton();
-    assertTrue(objHomePage.isBottonOrderCreateExist());
+        objLoginPage.clickRegisterLink();
+        objRegisterPage.enterRegisterFields(newUser)
+                .clickRegisterButton();
+        WebDriverWait wait = new WebDriverWait(browserExtension.getWebDriver(), Duration.ofSeconds(1));
+        wait.until(ExpectedConditions.urlToBe(LoginPage.LOGIN_URL));
+        objLoginPage.enterAuthFields(newUser)
+                .clickEnterButton();
+        assertTrue(objHomePage.isBottonOrderCreateExist());
 
-}
+    }
+
     @Test
     @DisplayName("успешная регистрация пользователя по кнопку войти в аккаунт")
     public void successRegisterAccountTest() {
@@ -48,10 +49,10 @@ public void successRegisterHeaderTest() {
         LoginPage objLoginPage = new LoginPage(browserExtension.getWebDriver());
         RegisterPage objRegisterPage = new RegisterPage(browserExtension.getWebDriver());
         objHomePage.open()
-                   .clickLoginButton();
+                .clickLoginButton();
         objLoginPage.clickRegisterLink();
         objRegisterPage.enterRegisterFields(newUser)
-                        .clickRegisterButton();
+                .clickRegisterButton();
         WebDriverWait wait = new WebDriverWait(browserExtension.getWebDriver(), Duration.ofSeconds(1));
         wait.until(ExpectedConditions.urlToBe(LoginPage.LOGIN_URL));
         objLoginPage.enterAuthFields(newUser)
@@ -61,6 +62,7 @@ public void successRegisterHeaderTest() {
         System.out.println(objHomePage.getUrl());
         assertEquals(objHomePage.getUrl(), MainPage.url);
     }
+
     @Test
     @DisplayName("Ошибку для некорректного пароля. Минимальный пароль — шесть символов.")
     public void registerWrongPasswordTest() {

@@ -5,8 +5,6 @@ import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import static generator.UserExample.faker;
-
 public class RegisterPage {
     private final WebDriver webDriver;
 
@@ -17,7 +15,7 @@ public class RegisterPage {
 
     // Локаторы на странице
     private final By emailField = By.xpath("//label[text()='Email']/../input");
-    private final By nameField= By.xpath("//input[@name='name']");
+    private final By nameField = By.xpath("//input[@name='name']");
     private final By passwordField = By.xpath("//input[@name='Пароль']");
     private final By registerButton = By.xpath("//button[text()='Зарегистрироваться']");
     private final By wrongPasswordMessage = By.xpath("//p[text()='Некорректный пароль']");
@@ -31,6 +29,7 @@ public class RegisterPage {
         webDriver.findElement(passwordField).sendKeys(user.getPassword());
         return this;
     }
+
     @Step("Нажать на кнопку 'Зарегистрироваться'")
     public void clickRegisterButton() {
         webDriver.findElement(registerButton).click();

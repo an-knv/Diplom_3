@@ -1,4 +1,4 @@
-package Steps;
+package steps;
 
 import io.qameta.allure.Step;
 import io.restassured.RestAssured;
@@ -12,7 +12,6 @@ import static io.restassured.http.ContentType.JSON;
 public class UserSteps {
     private static final String API_REGISTER = "/api/auth/register";
     private static final String API_USER = "/api/auth/user";
-    private static final String API_LOGIN = "api/auth/login";
 
     public UserSteps() {
         RestAssured.baseURI = "https://stellarburgers.education-services.ru/";
@@ -33,16 +32,13 @@ public class UserSteps {
         System.out.println("Тело ответа:");
         System.out.println(response.body().asString());
     }
+
     @Step("Извлечь accessToken из ответа")
     public String extractAccessTokenFromResponse(Response response) {
 
         return response.jsonPath().getString("accessToken");
     }
-    @Step("Извлечь accessToken из ответа")
-    public String extractRefreshTokenFromResponse(Response response) {
 
-        return response.jsonPath().getString("refreshToken");
-    }
     @Step("Удаление пользователя")
     public Response deleteUser(String accessToken) {
         return given()
@@ -50,35 +46,5 @@ public class UserSteps {
                 .header("Authorization", accessToken) // Bearer токен в заголовке
                 .when()
                 .delete(API_USER); // DELETE запрос на удаление пользователя
-    }
-    @Step("Авторизация пользователя")
-    public Response loginUser(String accessToken, UserRegister userRegister) {
-
-        return given()
-                .contentType(JSON)
-                .header("Authorization", accessToken)
-                .body(userRegister)
-                .when()
-                .post(API_LOGIN);
-    }
-
-    @Step("обновление данных пользователя без авторизации")
-    public Response updateUserWithoutAuth(UserRegister userRegister) {
-
-        return  given()
-                .contentType(JSON)
-                .body(userRegister)
-                .when()
-                .patch(API_USER);
-    }
-    @Step("обновление данных пользователя c с авторизацией")
-    public Response updateUser(String accessToken, UserRegister userRegister) {
-
-        return  given()
-                .contentType(JSON)
-                .header("Authorization", accessToken)
-                .body(userRegister)
-                .when()
-                .patch(API_USER);
     }
 }

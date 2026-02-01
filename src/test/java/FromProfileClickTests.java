@@ -18,14 +18,14 @@ public class FromProfileClickTests {
     private MainPage mainPage;
     @RegisterExtension
     public BrowserExtension browserExtension = new BrowserExtension();
-    private Steps.UserSteps steps;
+    private steps.UserSteps steps;
     private UserRegister userRegister;
     private String accessToken;
     private Response response;
 
     @BeforeEach
     public void setUp() {
-        steps = new Steps.UserSteps();
+        steps = new steps.UserSteps();
         UserExample userExample = UserExample.randomUser();
         userRegister = new UserRegister(userExample.getEmail(), userExample.getPassword(), userExample.getName());
         response = steps.registerUser(userRegister);
@@ -56,6 +56,7 @@ public class FromProfileClickTests {
         assertEquals(objHomePage.getUrl(), MainPage.url);
 
     }
+
     @Test
     @DisplayName("переход по клику на логотип")
     public void clickFromProfileLogoTest() {
@@ -79,6 +80,7 @@ public class FromProfileClickTests {
         assertEquals(objHomePage.getUrl(), MainPage.url);
 
     }
+
     @AfterEach
     public void tearDown() {
         if (accessToken != null) {

@@ -12,19 +12,18 @@ import pom.MainPage;
 import pom.ProfilePage;
 
 
-
 public class ClickPersonalAccountTest {
     private MainPage mainPage;
     @RegisterExtension
     public BrowserExtension browserExtension = new BrowserExtension();
-    private Steps.UserSteps steps;
+    private steps.UserSteps steps;
     private UserRegister userRegister;
     private String accessToken;
     private Response response;
 
     @BeforeEach
     public void setUp() {
-        steps = new Steps.UserSteps();
+        steps = new steps.UserSteps();
         UserExample userExample = UserExample.randomUser();
         userRegister = new UserRegister(userExample.getEmail(), userExample.getPassword(), userExample.getName());
         response = steps.registerUser(userRegister);
@@ -53,6 +52,7 @@ public class ClickPersonalAccountTest {
         objLK.isInfoExsist();
 
     }
+
     @AfterEach
     public void tearDown() {
         if (accessToken != null) {

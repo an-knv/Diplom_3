@@ -7,9 +7,11 @@ import org.openqa.selenium.WebDriver;
 
 public class LoginPage {
     private final WebDriver webDriver;
-    public LoginPage (WebDriver webDriver) {
+
+    public LoginPage(WebDriver webDriver) {
         this.webDriver = webDriver;
     }
+
     public static String LOGIN_URL = "https://stellarburgers.education-services.ru/login";
 
     // Локаторы
@@ -31,6 +33,7 @@ public class LoginPage {
         webDriver.findElement(passwordField).sendKeys(user.getPassword());
         return this;
     }
+
     @Step("Нажать на кнопку 'Войти'")
     public void clickEnterButton() {
         webDriver.findElement(enterButton).click();
@@ -40,6 +43,7 @@ public class LoginPage {
     public void clickResetPasswordlink() {
         webDriver.findElement(forgotPasswordLink).click();
     }
+
     @Step("проверяем наличие кнопки Войти")
     public Boolean isBottonEnterExist() {
         try {
